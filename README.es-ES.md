@@ -1,4 +1,4 @@
-
+[English](./README.md) | **Español**
 
 | Documentation  | Linux             | MacOS             | Windows           |       PyPI        |
 |      :---:     |       :---:       |       :---:       |       :---:       |       :---:       |

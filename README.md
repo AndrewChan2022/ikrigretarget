@@ -1,3 +1,4 @@
+**English** | [Español](./README.es-ES.md)
 
 | Documentation  | Linux             | MacOS             | Windows           |       PyPI        |
 |      :---:     |       :---:       |       :---:       |       :---:       |       :---:       |
