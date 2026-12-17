@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 846" width="1000" height="846" role="img" aria-labelledby="title desc">
+    <title id="title">Frame graph of the CPU retargeting demo</title>
+    <desc id="desc">For each robot, ray casting writes a G-buffer and projected ellipsoid centers accumulate a separate floor shadow field. The object ID selects surface shading or the floor. Depth and IDs drive ambient occlusion. Four shaded samples are averaged per output pixel.</desc>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 0 10 5 0 10Z" fill="#445775"/>
+        </marker>
+        <style>
+            text { font-family: "Segoe UI", Arial, sans-serif; fill: #162b49; }
+            .title { font-size: 29px; font-weight: 700; }
+            .heading { font-size: 22px; font-weight: 650; }
+            .small { font-size: 18px; }
+            .code { font: 17px Consolas, "Liberation Mono", monospace; }
+            .tag { font-size: 16px; font-weight: 700; letter-spacing: 1.2px; }
+            .dim { fill: #49607d; }
+            .blue { fill: #1549b1; }
+            .orange { fill: #a03c0a; }
+            .box { stroke-width: 1.6; fill: #fff; stroke: #bdcada; }
+            .surface { fill: #e7efff; stroke: #5787df; }
+            .ground { fill: #fff0e2; stroke: #e28b51; }
+            .flow { stroke: #445775; stroke-width: 2.6; stroke-linejoin: round; fill: none; marker-end: url(#arrow); }
+        </style>
+    </defs>
+    <rect width="1000" height="846" rx="18" fill="#f6f8fc"/>
+    <text x="26" y="46" class="title">Deferred rendering</text>
+    <text x="971" y="44" class="code dim" text-anchor="end">Stage::draw  /  one robot</text>
+    <path d="M24 65H976M24 197H976M24 490H976" stroke="#d3ddea"/>
+    <g class="tag dim">
+        <text x="26" y="131">INPUTS</text>
+        <text x="26" y="253" class="blue">PASS 01</text>
+        <text x="26" y="395">BUFFERS</text>
+        <text x="26" y="563" class="blue">PASS 02</text>
+        <text x="26" y="757">OUTPUT</text>
+    </g>
+    <g class="small dim">
+        <text x="26" y="282">Per ellipsoid</text>
+        <text x="26" y="423">1280 × 1100</text>
+        <text x="26" y="592">Per sample</text>
+        <text x="26" y="786">640 × 550</text>
+    </g>
+    <g text-anchor="middle">
+        <rect class="box" x="180" y="86" width="350" height="76" rx="10"/>
+        <text x="355" y="117" class="heading">61 ellipsoids per pose</text>
+        <text x="355" y="144" class="small dim">Centers, axes, radii, materials</text>
+        <rect class="box" x="564" y="86" width="350" height="76" rx="10"/>
+        <text x="739" y="117" class="heading">Floor cached per clip</text>
+        <text x="739" y="144" class="small dim">World positions and grid colors</text>
+        <rect class="box surface" x="180" y="231" width="350" height="88" rx="10"/>
+        <text class="heading blue" x="355" y="265">Ray–ellipsoid intersection</text>
+        <text class="small" x="355" y="295">Keep the largest depth</text>
+        <rect class="box ground" x="564" y="231" width="350" height="88" rx="10"/>
+        <text class="heading orange" x="739" y="265">Project each center</text>
+        <text class="small" x="739" y="295">Add a soft patch on the floor</text>
+        <rect class="box" x="180" y="363" width="350" height="85" rx="10"/>
+        <text class="heading blue" x="355" y="397">G-buffer</text>
+        <text class="code" x="355" y="425">depth · normal · id</text>
+        <rect class="box" x="564" y="363" width="350" height="85" rx="10"/>
+        <text class="heading orange" x="739" y="397">Shadow buffer</text>
+        <text class="code" x="739" y="425">shadow[p]</text>
+        <rect class="box surface" x="180" y="539" width="350" height="118" rx="10"/>
+        <text class="heading blue" x="355" y="574">Shade the robot</text>
+        <text class="small" x="355" y="606">Normal + material → lighting</text>
+        <text class="small" x="355" y="634">Depth + object IDs → AO</text>
+        <rect class="box ground" x="564" y="539" width="350" height="118" rx="10"/>
+        <text class="heading orange" x="739" y="574">Shade the floor</text>
+        <text class="small" x="739" y="606">Start with the cached grid color</text>
+        <text class="small" x="739" y="634">Subtract the capped shadow</text>
+        <rect x="180" y="722" width="734" height="92" rx="11" fill="#172f51"/>
+        <text x="547" y="758" class="heading" style="fill:white">Average 2 × 2 shaded samples per pixel</text>
+        <text x="547" y="789" class="small" style="fill:#cbdcf4">Source and target halves form one 1280 × 550 RGB frame</text>
+    </g>
+    <g class="flow">
+        <path d="M355 162V229"/>
+        <path d="M180 123H151V592H178"/>
+        <path d="M456 162V184H621V229"/>
+        <path d="M739 162V229"/>
+        <path d="M914 123H956V592H916"/>
+        <path d="M355 319V361"/>
+        <path d="M739 319V361"/>
+        <path d="M311 448V537"/>
+        <path d="M462 448V477H622V537"/>
+        <path d="M807 448V537"/>
+        <path d="M355 657V720"/>
+        <path d="M739 657V720"/>
+    </g>
+    <g class="code">
+        <text x="550" y="218">center</text>
+        <text x="752" y="218">world[p]</text>
+        <text class="blue" x="325" y="521">id ≥ 0</text>
+        <text class="orange" x="636" y="521">id &lt; 0</text>
+        <text class="dim" transform="translate(141 454) rotate(-90)">body[id].mat</text>
+        <text class="dim" transform="translate(935 316) rotate(90)">floor[p]</text>
+    </g>
+</svg>
