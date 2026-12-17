@@ -81,7 +81,9 @@ Scrub through two dance clips to compare the rigs frame by frame. The article sh
 
     a. copy dll to package
 
-2. ik part not implement
+2. Implement IK retargeting
+
+    - [ ] **Fix floating hands during floor contact.** Pause the [Flair demo](https://andrewchan2022.github.io/ikrigretarget/#demo) at frame 0. The blue source character supports its weight on both hands, but the orange target’s hands hover above the floor. Keep each palm planted during support and release it smoothly when the source hand lifts.
 
 3. fbx sdk, replace assimp lib
 

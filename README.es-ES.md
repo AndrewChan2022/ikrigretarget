@@ -81,7 +81,9 @@ Compara los dos esqueletos fotograma a fotograma en dos secuencias de baile. El 
 
     a. copiar dll al paquete
 
-2. parte de IK no implementada
+2. Implementar la redirección de animaciones con IK
+
+    - [ ] **Corregir las manos que quedan suspendidas sobre el suelo.** Pausa la [demostración de Flair](https://andrewchan2022.github.io/ikrigretarget/#demo) en el fotograma 0. El personaje azul se apoya en ambas manos, pero las manos del personaje naranja quedan en el aire. Mantener cada palma fija en el suelo durante el apoyo y soltarla suavemente cuando el personaje de origen levante la mano.
 
 3. SDK de FBX, reemplazar lib assimp
 
