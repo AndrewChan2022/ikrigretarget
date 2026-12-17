@@ -34,6 +34,7 @@ Scrub through two dance clips to compare the rigs frame by frame. The article sh
   - [macos](#macos)
   - [windows](#windows)
   - [build release](#build-release)
+  - [animation rendering](#animation-rendering)
 - [algorithm](#algorithm)
   - [coordinate hand](#coordinate-hand)
   - [transform represent](#transform-represent)
@@ -185,6 +186,34 @@ linux:
     mkdir build && cd build
     cmake .. -DCMAKE_BUILD_TYPE=RELEASE
     make VERBOSE=1
+
+## animation rendering
+
+The [demo renderer](./tools/retarget_demo/) recreates the [Hip-hop and Flair videos](https://andrewchan2022.github.io/ikrigretarget/#demo). The blue robot follows the 65-joint source skeleton. The orange robot follows the 112-joint pose returned by `RunRetargeter`. Both rigs are scaled to the same reference hip height so you can compare their proportions and reach.
+
+On **Windows x64**, install Visual Studio with the Desktop development with C++ workload, CMake, and Python 3.10 or later. Start in the repository root and run these commands in PowerShell.
+
+```powershell
+Set-Location tools/retarget_demo
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe render.py
+```
+
+The script builds the demo tools in Release mode and saves both videos in `tools/retarget_demo/output/`. Each run replaces the previous outputs.
+
+| Clip | Output file | Frames | Frame rate |
+| --- | --- | ---: | ---: |
+| [Hip-hop](https://andrewchan2022.github.io/assets/ikrig/hip.mp4) | `hip.mp4` | 463 | 30 fps |
+| [Flair](https://andrewchan2022.github.io/assets/ikrig/flair.mp4) | `flair.mp4` | 24 | 24 fps |
+
+Each frame goes through three stages.
+
+1. [Capture](./tools/retarget_demo/capture.cpp) records both skeletons’ model-space joint transforms for each animation frame.
+2. [Scene construction](./tools/retarget_demo/scene.py) places ellipsoids at the joints and along the bones to form the two robots.
+3. [CPU rendering](./tools/retarget_demo/stage.cpp) draws both robots with shadows and depth testing. [The Python script](./tools/retarget_demo/render.py) streams the frames to FFmpeg and checks the encoded frame count.
+
+When changing only the lighting or geometry, run `.\.venv\Scripts\python.exe render.py --reuse-poses` to skip FBX capture. After changing the retargeting algorithm, run without that flag to capture fresh poses. See the [renderer guide](./tools/retarget_demo/README.md) for the input files, frame rates, and rig assumptions.
 
 # algorithm
 
