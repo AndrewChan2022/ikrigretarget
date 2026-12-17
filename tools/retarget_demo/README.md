@@ -31,3 +31,25 @@ For a lighting or geometry change, run `.\.venv\Scripts\python.exe render.py --r
 5. `render.py` checks the encoded frame count and creates the posters. The blog player applies the initial half-speed setting for Flair.
 
 The demo uses stylized robots and a clip-specific floor for display. It applies no contact correction. For IK tests, measure the joint transforms and contact points as well as inspecting the videos.
+
+## Rendering algorithm
+
+[`stage.cpp`](./stage.cpp) uses **analytic ray casting on the CPU**. Each robot consists of 61 ellipsoids. For example, [`scene.py`](./scene.py#L114-L116) builds a forearm from three overlapping ellipsoids aligned from elbow to wrist. When the forearm swings across the chest, how does the renderer decide which surface to draw?
+
+### Find the visible surface
+
+The orthographic camera uses parallel rays. For each ellipsoid, the [intersection loop](./stage.cpp#L91-L121) tests only samples inside its screen-space bounding box.
+
+The key is to **turn the ellipsoid into a unit sphere**. Move the ray into the ellipsoid’s coordinate system and divide each coordinate by the corresponding radius. In the code, `offset` and `d` are the transformed ray origin and direction. A point on the sphere satisfies
+
+$$
+\lVert \mathrm{offset} + t\,d \rVert^2 = 1.
+$$
+
+This is a quadratic in $t$. Here `view` points toward the camera, so the larger root gives the front surface. If the forearm and chest both cover a sample, the larger depth wins. The renderer stores that depth, the surface normal, and the winning ellipsoid’s ID.
+
+### Shade the frame
+
+- **Robot.** A [second pass](./stage.cpp#L157-L189) uses the visible surface’s normal and material to compute diffuse lighting, glossy highlights, and rim lighting. Nearby depth differences darken creases between parts.
+- **Floor.** The renderer [intersects the rays with the floor plane](./stage.cpp#L59-L83) once per clip. Each ellipsoid contributes a [soft shadow](./stage.cpp#L122-L139) that spreads out and fades as the part rises. No secondary rays are needed.
+- **Output.** The renderer averages a 2 × 2 grid of samples per pixel to smooth edges. [OpenMP renders frames in parallel](./stage.cpp#L225-L240) and sends them to FFmpeg in playback order.
