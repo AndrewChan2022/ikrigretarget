@@ -1,5 +1,13 @@
 **English** | [Español](./README.es-ES.md)
 
+# ikrigretarget
+
+[![A blue 65-joint source rig and an orange 112-joint target rig performing the same hip-hop move](./img/retarget-preview.png)](https://andrewchan2022.github.io/ikrigretarget/#demo)
+
+**[Watch the interactive demo](https://andrewchan2022.github.io/ikrigretarget/#demo)** · [How animation retargeting works](https://andrewchan2022.github.io/ikrigretarget/) · [中文原文](https://andrewchan2022.github.io/ikrigretarget/zh/)
+
+Scrub through two dance clips to compare the rigs frame by frame. The article shows how the C++ processor scales hip motion and maps three spine joints onto five.
+
 | Documentation  | Linux             | MacOS             | Windows           |       PyPI        |
 |      :---:     |       :---:       |       :---:       |       :---:       |       :---:       |
 | [![docs][1]][2]| [![rgl-ci][3]][4] | [![rgl-ci][5]][6] | [![rgl-ci][7]][8] | [![pypi][9]][10] |

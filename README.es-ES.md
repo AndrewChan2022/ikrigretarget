@@ -1,5 +1,13 @@
 [English](./README.md) | **Español**
 
+# ikrigretarget
+
+[![El esqueleto de origen en azul, con 65 articulaciones, y el de destino en naranja, con 112, ejecutan el mismo paso de hip-hop](./img/retarget-preview.png)](https://andrewchan2022.github.io/ikrigretarget/#demo)
+
+**[Ver la demostración interactiva](https://andrewchan2022.github.io/ikrigretarget/#demo)** · [Leer el artículo en inglés](https://andrewchan2022.github.io/ikrigretarget/) · [中文原文](https://andrewchan2022.github.io/ikrigretarget/zh/)
+
+Compara los dos esqueletos fotograma a fotograma en dos secuencias de baile. El artículo explica cómo el código C++ ajusta el movimiento de la cadera y transfiere la rotación de tres articulaciones de la columna a cinco.
+
 | Documentation  | Linux             | MacOS             | Windows           |       PyPI        |
 |      :---:     |       :---:       |       :---:       |       :---:       |       :---:       |
 | [![docs][1]][2]| [![rgl-ci][3]][4] | [![rgl-ci][5]][6] | [![rgl-ci][7]][8] | [![pypi][9]][10] |
